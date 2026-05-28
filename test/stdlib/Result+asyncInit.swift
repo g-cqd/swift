@@ -2,10 +2,9 @@
 // REQUIRES: executable_test
 // REQUIRES: concurrency
 
-// FIXME: wasi-wasm32 traps in Result<T, any Error>'s value-witness copy
-// after returning from the new Result.init(catching:) async.
-// XFAIL: OS=wasip1
-// https://github.com/swiftlang/swift/issues/89155
+// Regression guard for https://github.com/swiftlang/swift/issues/89155
+// (Result.init(catching:) async value-witness trap on wasi), fixed by the
+// async typed-throws ind_error/swiftself layout reorder.
 
 import StdlibUnittest
 import Swift
